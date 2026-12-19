@@ -1,0 +1,1286 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Noncommutative Arf spheres and their matrix points}
+\author{Lynx 2.2 and Astra 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the Arf spheres over an arbitrary field $F$, with the coordinates and their adjoints treated as independent variables. For $N\geq3$ the finite matrix points recover the forbidden crossing distances with one exception. The spheres indexed by $\emptyset$ and $\{0\}$ have distinct algebras and identical representation schemes in every finite size. We compute the ideal missed by the matrices and describe the compact matrix models in terms of periodic spheres. We also study the real forms, the half-liberated quotient and the triangular points at a scalar point. When only the rule at distance zero changes and $m$ is the least positive forbidden distance, the first separating size is $[(m+3)/2]$ for schemes, $m+1$ for matrices over a field and $2m$ for complex matrices with adjoints.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take a point on the complex unit sphere, and write $x_i=z_i$ and $y_i=\bar z_i$. We have
+\[
+ \sum_{i=1}^N x_i y_i=\sum_{i=1}^N y_i x_i=1.
+\]
+Let us now take $x_i,y_i$ to be matrices. There are several things we can do here. We can keep $y_i=x_i^*$, as in the theory of compact quantum spaces. We can also solve the equations as they stand in $M_k(F)$, with $F$ any field. This will be our starting point.
+
+For instance, we can ask for either of the following relations at all indices,
+\[
+ x_i y_j x_l=x_l y_j x_i,\qquad
+ x_i y_j y_l x_s=y_l x_s x_i y_j.
+\]
+Read $x$ as a step up and $y$ as a step down. The first relation exchanges 2 upward steps on the same edge. The second exchanges 2 round trips on neighboring edges.
+
+More generally, we can prescribe the distances at which 2 steps are allowed to cross. This leads to the Arf spheres in the classification of complex monomial spheres in \cite{mon}. Our question is how much of this classification we can recover by looking at matrices.
+
+Let us give the precise conventions. Start the walk at $0$ and call the lower endpoint of a step its height. In permuting the letters of a word we ask that each letter keep its height. We forbid crossings at the distances belonging to a set $D\subset\mathbb N_0$, where
+\[
+ \mathbb N=\{1,2,\ldots\},\qquad \mathbb N_0=\{0,1,2,\ldots\}.
+\]
+We keep the notation $F$ for the ground field from \cite{fields}, and use $D$ for the forbidden distances. The condition on $D$ is that $A=D\cup\{0\}$ satisfy
+\[
+ a,b,c\in A,\quad a,b\geq c\quad\Longrightarrow\quad a+b-c\in A.
+\]
+This is the Arf condition. The choice of whether to put $0$ in $D$ is free.
+
+We write $S^{N-1}_{F,[D]}$ for the resulting split sphere, $B_D$ for its coordinate algebra and $S_D(k,F)$ for its points in $M_k(F)$. In comparing points we keep the coordinates, so that all our inclusions are inside $M_k(F)^{2N}$. At $k=1$ we always get the same smooth affine quadric
+\[
+ \sum_{i=1}^N x_i y_i=1.
+\]
+For $F=\mathbb R$ this gives a hyperboloid. For $F=\mathbb C$ we can go back to the original compact sphere of \cite{mon} by imposing $y_i=x_i^*$ in our matrix models. There is also the operation of identifying $y_i=x_i$, which makes sense over any field. All the spheres except the free one then give the same half-liberated sphere. The faithful matrix model of Bichon \cite{bichon} has an algebraic version over the quadric above.
+
+What happens when we put all the sizes together? The answer involves a small correction to $D$.
+
+\begin{introthm}
+Let $F$ be any field and $N\geq3$. Put $D'=D$ if $D$ contains a positive distance and $D'=\emptyset$ otherwise. For any $2$ Arf spheres we have
+\[
+ S_D(k,F)\subset S_E(k,F)\text{ for all }k\geq1
+ \quad\Longleftrightarrow\quad D'\subset E'.
+\]
+The same criterion holds for inclusions of the representation schemes in all sizes.
+\end{introthm}
+
+In particular we lose precisely one distinction. For the sphere with $D=\{0\}$ we can never exchange 2 visits to the same edge in the defining list. Yet all the resulting exchanges hold on every finite matrix point. We can say exactly what the matrices miss.
+
+\begin{introthm}
+For $N\geq3$ the natural quotient of coordinate algebras
+\[
+ B_{\{0\}}\to B_\emptyset
+\]
+has a nonzero kernel. This kernel is the intersection of the kernels of all the finite matrix points over $F$, including when $F$ is finite.
+\end{introthm}
+
+Next comes a question of size. Consider the sequence of forbidden sets
+\[
+ D_m=\{m,m+1,m+2,\ldots\},\qquad m\geq1.
+\]
+Here we can cross at distances $0,\ldots,m-1$. Increasing $m$ by one adds a whole collection of equations. When do we first notice one of these equations?
+
+\begin{introthm}
+Over any field $F$, for $N\geq2$, we have
+\[
+ S_{D_m}(k,F)=S_{\emptyset}(k,F)\quad(k\leq m),\qquad
+ S_{D_{m+1}}(m+1,F)\subsetneq S_{D_m}(m+1,F).
+\]
+The equality for $k\leq m$ holds over every commutative coefficient ring.
+\end{introthm}
+
+We can also look very close to a given point. Take upper triangular matrices with each diagonal entry prescribed by the same scalar solution
+\[
+ x_1=y_1=1,\qquad x_i=y_i=0\quad(i>1).
+\]
+Write $L_D=\{d\in\mathbb Z\mid |d|\notin D\}$ for the allowed distances with both signs.
+
+\begin{introthm}
+For $N\geq3$ the upper triangular points just described agree in all sizes for $D,E$ precisely under the following conditions.
+\begin{enumerate}
+\item In characteristic zero, $L_D=L_E$ or both sets are infinite.
+\item In characteristic $p>0$, the closures of $L_D,L_E$ in the ring $\mathbb Z_p$ of $p$-adic integers agree.
+\end{enumerate}
+For $D_m$ the first triangular size distinguishing it from $\emptyset$ is $2m+2$ in every characteristic.
+\end{introthm}
+
+We can ask a stronger question. Does every nonzero polynomial in the coordinates, taken modulo the defining relations, survive at some triangular point? This brings us to the work of Bichon \cite{dist} on distribution separation.
+
+\begin{introthm}
+Let $N\geq2$ and let $I_D$ be the ideal of the above scalar point in $B_D$. Over every field $F$ we have
+\[
+ \bigcap_{r\geq1}I_D^r=0\qquad (D=\mathbb N_0,\ \mathbb N,\ \emptyset).
+\]
+Thus triangular points at a single scalar point separate these $3$ algebras.
+\end{introthm}
+
+We compute as well the Hilbert series at this point. For instance when all crossings compatible with the heights are allowed, we get
+\[
+ \sum_{r\geq0}\dim_F(I_\emptyset^r/I_\emptyset^{r+1})q^r
+ =\frac{1}{1-q}\prod_{j\geq1}\frac{1}{(1-q^j)^{2N-2}}.
+\]
+At the compact level write $X_D$ for the sphere with $y_i=x_i^*$, and $X_D^{(k)}$ for the part detected by representations of size at most $k$, in the sense of \cite{bb}. The periodic spheres $P_d$ of \cite{bb,mon} are defined by $z_i W z_j=z_j W z_i$ for all words $W$ of length $d-1$ in the coordinates, without adjoints.
+
+\begin{introthm}
+For $N\geq2$ we have
+\[
+ X_{\{0\}}^{(k)}=X_\emptyset^{(k)}=\bigcup_{d=1}^k P_d
+\]
+for every $k\geq1$, with the union taken in the sense of closed quantum subspaces.
+\end{introthm}
+
+Finally, what is the cost of allowing crossings on a single edge? We keep all the positive distances unchanged. Here it matters whether we test the equations over fields or over rings with nilpotents. We use brackets for the integer part.
+
+\begin{introthm}
+Let $N\geq3$, $0\in D$, $m=\min(D-\{0\})$ finite and $E=D-\{0\}$. The first size distinguishing the spheres for $D,E$ is
+\[
+ \begin{array}{c|c}
+ \text{representation schemes over }F&[(m+3)/2]\\
+ \text{independent matrices over }F&m+1\\
+ \text{real transpose or complex adjoint models}&2m
+ \end{array}
+\]
+over every field $F$ in the first $2$ cases. For $[(m+3)/2]\leq k\leq m$ the $2$ schemes have the same reduction and the one for $D$ is nonreduced.
+\end{introthm}
+
+The paper is organized as follows. Sections 1-2 introduce the Arf spheres and their real and complex versions. Sections 3-6 study the crossing relations, the exceptional pair and the alternating sphere. Sections 7-10 deal with matrix size, triangular points and Hilbert series. Sections 11-12 concern compact models and the effect of distance zero.
+
+\section{Arf spheres over a field}
+
+The Arf spheres in the classification of complex monomial spheres in \cite{mon} arise by imposing monomial relations on the coordinates of the free complex sphere. To work over $F$ we separate the 2 kinds of coordinates. This is the usual passage from the equation $\sum_i|z_i|^2=1$ to the split equation $\sum_i x_i y_i=1$. In the free case there are 2 equations to keep.
+
+\begin{defn}
+The free sphere over $F$ has coordinate algebra
+\[
+ F\langle x_1,\ldots,x_N,y_1,\ldots,y_N\rangle
+ \Big/\left(\sum_i x_i y_i-1,\ \sum_i y_i x_i-1\right),
+\]
+with the parentheses denoting the $2$-sided ideal generated by the indicated elements.
+\end{defn}
+
+We write $\mathbb N=\{1,2,\ldots\}$ and $\mathbb N_0=\mathbb N\cup\{0\}$. We use the grading given by $deg(x_i)=1$ and $deg(y_i)=-1$. A word of degree $0$ will be called balanced. With $x_i^+=x_i$ and $x_i^-=y_i$, consider a word
+\[
+ x_{i_1}^{e_1}\ldots x_{i_l}^{e_l},\qquad e_r\in\{+,-\}.
+\]
+Read the signs as steps of length one on the line. Writing $s_0=0$ and $s_r=e_1+\ldots+e_r$ with the signs read as $\pm1$, the height of step $r$ is $h_r=\min(s_{r-1},s_r)$. Thus the 2 directions on the same edge have the same height.
+
+\begin{defn}
+Let $D\subset\mathbb N_0$ be such that $A=D\cup\{0\}$ satisfies $a+b-c\in A$ whenever $a,b,c\in A$ and $a,b\geq c$. The Arf sphere $S^{N-1}_{F,[D]}$ has coordinate algebra $B_D$ obtained from the free sphere by imposing
+\[
+ x_{i_1}^{e_1}\ldots x_{i_l}^{e_l}=x_{j_1}^{f_1}\ldots x_{j_l}^{f_l},
+ \qquad j_{\sigma(r)}=i_r,
+\]
+for all indices and all triples $e,f,\sigma$ with $\sigma\in S_l$ satisfying the following rules, where $h,h'$ are the heights for $e,f$.
+\begin{enumerate}
+\item On each string we have $e_r=f_{\sigma(r)}$ and $h_r=h'_{\sigma(r)}$.
+\item At each crossing $r<s$, $\sigma(r)>\sigma(s)$ we have $|h_r-h_s|\notin D$.
+\end{enumerate}
+We call these the relations for $D$. Indices on different strings may coincide.
+\end{defn}
+
+We will need the allowed distances with both signs. With $D$ as above put
+\[
+ L_D=\{d\in\mathbb Z\mid |d|\notin D\},\qquad D_m=\{m,m+1,\ldots\}\quad(m\geq1).
+\]
+Thus $L_{D_m}=\{-m+1,\ldots,m-1\}$. For example, the reversal of $+-+$ is allowed when $0\notin D$. Interchanging the 2 round trips $+-$ and $-+$ is allowed when $1\notin D$. At the other extreme $D=\mathbb N_0$ gives the free sphere, since a permutation without inversions is the identity.
+
+The terminology goes back to the work of Arf \cite{arf} on algebraic branches. For numerical semigroups see Rosales, Garc\'ia-S\'anchez, Garc\'ia-Garc\'ia and Branco \cite{rosales}. Here we allow $\gcd A>1$ and even $A=\{0\}$. Taking $c=0$ shows that $A$ is closed under addition. For instance, forbidding $3,4$ forces us to forbid $4+4-3=5$ as well.
+
+We use the full list of relations of \cite{mon} as our starting point. The issue of recovering this list from a smaller presentation in a $C^*$-algebra involves the adjoint operation and positivity. Our definition makes sense over $\mathbb Z$ before choosing any field.
+
+\begin{defn}
+For a commutative ring $R$ we write $S_D(k,R)$ for the solutions in $M_k(R)$ of the sphere equations and the relations for $D$. Over a field $F$ we have
+\[
+ S_D(k,F)=Hom_{F\text{-alg}}(B_D,M_k(F)),
+\]
+where the morphisms preserve the unit. We call these solutions the matrix points of size $k$.
+\end{defn}
+
+For fixed $k$ the entries of the equations give an ideal in the polynomial ring in $2Nk^2$ variables over $\mathbb Z$. This defines the representation scheme. An inclusion valid over every $R$ gives an inclusion of schemes, by taking the universal matrices over the quotient by this ideal. For the representation scheme point of view see Le Bruyn and Van de Weyer \cite{lb}. For matrix models of compact algebraic manifolds see \cite{bb}.
+
+\section{Real and complex spheres}
+
+Over $\mathbb C$ there is an involution on $B_D$ given by $x_i^*=y_i$. Indeed reversing a walk and changing every sign retraces the walk up to translation. The heights change by a common constant, and the crossing test is preserved. The universal $C^*$-algebra exists, since in every $*$-representation the coordinates are contractions by the sphere sums. This gives exactly the compact Arf sphere of \cite{mon}. We denote it by $X_D$, keeping $B_D$ for the split algebra.
+
+It is useful to compare the notations of \cite{bb,complex}. We suppress $N-1$ and write $a,b,c$ for coordinates. A balanced word has the same number of coordinates and adjoints.
+\[
+ \begin{array}{|c|l|c|c|}\hline
+ D&\text{compact relations}&\text{in \cite{bb}}&\text{in \cite{complex}}\\ \hline
+ \mathbb N&ab^*c=cb^*a&S_{\mathbb C,*}&S_{\mathbb C,\times}\\ \hline
+ D_2&\text{balanced words of length 2 commute}&S_\infty&S_{\mathbb C,*}\\ \hline
+ \emptyset&\text{all balanced words commute}&S_{\infty-}&\text{--}\\ \hline
+ \end{array}
+\]
+The identifications are those of \cite{mon}. In particular the 2 limit spheres in \cite{bb} are different. On the first one the commutation only concerns the 2 edges meeting the origin. On the second it concerns the whole line.
+
+What happens over $\mathbb R$? In the split real form the variables $x_i,y_i$ are independent. At size one the substitution $x=u+v$, $y=u-v$ gives
+\[
+ \|u\|^2-\|v\|^2=1.
+\]
+Thus we get a hyperboloid diffeomorphic to $S^{N-1}\times\mathbb R^N$, via $(w,v)\to(\sqrt{1+\|v\|^2}\,w,v)$.
+
+There is a second real form. Indeed exchanging $x,y$ without reversing the order changes a height $h$ into $-1-h$. Thus we can compose this automorphism with conjugation of the scalars. The resulting conjugate-linear automorphism fixes the generators
+\[
+ a_j=\frac{x_j+y_j}{2},\qquad b_j=\frac{x_j-y_j}{2i}.
+\]
+In these variables the 2 sphere equations are
+\[
+ \sum_j(a_j^2+b_j^2)=1,\qquad \sum_j[a_j,b_j]=0.
+\]
+The real algebra generated by the $a_j,b_j$ is the fixed algebra, since they generate over $\mathbb C$ and we can average over conjugation. Its real scalar points form $S^{2N-1}$.
+
+At matrix size $k$ this distinction becomes important. Real matrices $a_j,b_j$ give $y_j=\bar x_j$ entry by entry. A $*$-representation requires $y_j=x_j^*=\bar x_j^t$. If we want real matrices in a $*$-representation we must take $y_j=x_j^t$. For example $x_1=1+E_{12}$, $y_1=1-E_{12}$ with all other coordinates zero gives a split real point in size $2$ for every $D$, and fails the transpose condition. See Dubois-Violette and Landi \cite{land} for a discussion of real algebras and self-adjoint generators.
+
+There is a further operation, familiar from the study of real and complex spheres in \cite{bg,complex}. We can make the coordinates themselves self-adjoint. Algebraically this amounts to identifying the 2 sets of generators, and makes sense over any field.
+
+\begin{thm}\label{collapse}
+In $B_D$ over any field $F$, put $x_i=y_i=v_i$. If $D=\mathbb N_0$ we have only $\sum_i v_i^2=1$. In every other case the quotient is
+\[
+ H=F\langle v_1,\ldots,v_N\rangle/
+ \left(\sum_i v_i^2-1,\ v_i v_j v_l-v_l v_j v_i\right),
+\]
+the algebra of the half-liberated real sphere.
+\end{thm}
+\begin{proof}
+A sign and a height determine the starting vertex of a step. Its parity determines the parity of the position. Thus every allowed permutation is generated, after forgetting the signs, by the exchanges of positions $j,j+2$ coming from half-commutation.
+
+Conversely, if $0\notin D$, reversing $+-+$ gives half-commutation. If $0\in D$ and $D\ne\mathbb N_0$, then $1\notin D$ by additivity. Swapping the two trips $+-$ and $-+$ gives $abcd=cdab$ on generators. Hence
+\[
+ abc=\sum_i abcv_i^2=\sum_i cv_iabv_i=\sum_i cbv_i^2a=cba.
+\]
+
+\end{proof}
+
+The compact model of Bichon \cite{bichon}, used also in \cite{models}, has an algebraic version over our scalar quadric. On the symmetry side Bichon and Dubois-Violette \cite{bdv} construct the half-liberated orthogonal group $O_N^*$ from $U_N$ using the subalgebra generated by $u_{ij}g$ in a crossed product. Here $u_{ij}$ are the usual coordinate functions on $U_N$, and $g$ implements complex conjugation on the group. For quantum groups preserving multilinear forms see their work on preregular forms \cite{form}. Here we can work directly with the coordinates.
+
+Use the commutative ring of scalar points
+\[
+ Q=F[a_1,\ldots,a_N,b_1,\ldots,b_N]/\left(\sum_i a_i b_i-1\right).
+\]
+Give $a_i,b_i$ degrees $1,-1$ and let $\sigma$ exchange them. We have the following description.
+
+\begin{thm}\label{twomodel}
+With $g$ implementing $\sigma$ and $g^2=1$, we have
+\[
+ H\simeq Q_0\oplus Q_1g\ \subset\ Q\rtimes\mathbb Z_2,\qquad
+ v_i\to a_i g\to
+ \begin{pmatrix}0&a_i\\ b_i&0\end{pmatrix},
+\]
+giving a faithful matrix model over every field $F$.
+\end{thm}
+\begin{proof}
+Represent $Q$ by $f\to diag(f,\sigma(f))$ and $g$ by the flip of the 2 basis vectors. This representation of the crossed product is injective, as is seen on the first row. The proposed matrices are the images of $a_i g$.
+
+Before the sphere relation, sort odd and even positions independently. The top row sends the resulting words bijectively to the monomial bases in degrees 0 and 1 of the polynomial ring, in separate entries. The element $\sum_i v_i^2$ is central by half-commutation and maps to the scalar $\sum_i a_i b_i$. Thus on each of the $2$ components the sphere ideal amounts to multiplication by $\sum_i a_i b_i-1$. Quotienting gives exactly the indicated components of $Q$. This also proves faithfulness in characteristic 2.
+\end{proof}
+
+The even algebra is generated by $p_{ij}=a_i b_j$, the coordinates of a rank one idempotent of trace one. Indeed on the chart $p_{ll}\ne0$ we can take $a_i=p_{il}/p_{ll}$ and $b_j=p_{lj}$, using the vanishing of the minors of size 2. These charts cover since the trace is one. The flip acts by $p\to p^t$. This gives the following description of the graded ideals.
+
+\begin{prop}
+The ideals of $H$ graded by word length modulo $2$ correspond to transpose-stable ideals of $Q_0$, via intersection with the even algebra.
+\end{prop}
+\begin{proof}
+If $J$ is the intersection and $f\in J$, then $\sum_i v_i f v_i=\sigma(f)\in J$. For an odd element $w$ of the ideal, write $w=\sum_i v_i(v_i w)$ with $v_i w\in J$. Conversely $J\oplus J Q_1g$ is a graded ideal whenever $J\subset Q_0$ is transpose-stable, since $v_i f=\sigma(f)v_i$.
+\end{proof}
+
+This is the algebraic counterpart of the description of symmetric subspaces by Bichon \cite{bichon}. Over infinite $F$ the chart $a_1\ne0$ has dense $F$-points, so actual matrices of size 2 suffice. Over finite $F$ use finite extensions and restriction of scalars. At $b_i=\bar a_i$ we recover the compact model. One fixed unitary change of basis gives the real symmetric matrices
+\[
+ \begin{pmatrix}s_j&t_j\\ t_j&-s_j\end{pmatrix},
+ \qquad a_j=s_j+it_j.
+\]
+Indeed use the orthonormal basis $(1,1)/\sqrt2,(i,-i)/\sqrt2$.
+
+There is a useful description of the irreducible points, parallel to the one of Bichon \cite{bichon} for compact spaces. For a point $a,b$ of the quadric write $p=ab^t$, so $b^ta=1$.
+
+\begin{prop}\label{simplehalf}
+Over an algebraically closed field the finite dimensional simple $H$-modules have dimension at most $2$. The characters are given by $\sum_i v_i^2=1$ on scalars. The simple modules of dimension $2$ are parametrized by
+\[
+ \{p\in M_N(F)\mid rank(p)=1,\ Tr(p)=1,\ p\ne p^t\}
+ \Big/(p\sim p^t),
+\]
+using the matrices of Theorem~\ref{twomodel}.
+\end{prop}
+\begin{proof}
+Choose a common eigenvector $\xi\ne0$ for the commuting $v_i v_j$ in a simple module. Their eigenvalues form a matrix $p=ab^t$ as above. Pick $j$ with $b_j\ne0$ and put $\eta=v_j\xi/b_j$. Then
+\[
+ v_i\eta=a_i\xi,\qquad v_i\xi=b_i\eta.
+\]
+Indeed the second equality holds after multiplication by each $v_l$, which suffices by $\sum_l v_l^2=1$. The span of $\xi,\eta$ is therefore the whole module.
+
+If $a,b$ are proportional, all the generators are multiples of one matrix and simplicity gives dimension one. Otherwise $p\ne p^t$ and the $2$ by $2$ matrices span the off-diagonal matrix units, hence generate $M_2(F)$. Their even part has the $2$ weights $p,p^t$. Rescaling $a,b$ inversely conjugates by a diagonal matrix and exchanging them conjugates by the flip. This proves the parametrization, also in characteristic 2.
+\end{proof}
+
+\section{Crossings and cyclic shifts}
+
+We will need a feature of the Arf condition from \cite{mon}. We recall the construction because the positions of the 2 steps involved in the crossing will be useful.
+
+\begin{lem}\label{crossing}
+If $d>0$ and $d\notin D$, there is a relation for $D$ between $2$ balanced words in which the visits to the lowest and highest edges occur in opposite orders. These edges have heights differing by $d$, and each is traversed in both directions.
+\end{lem}
+\begin{proof}
+Join $i,j$ in $\{0,\ldots,d\}$ when $|i-j|$ is positive and in $D$. We claim that $0,d$ are disconnected. Otherwise, in a path joining them combine consecutive jumps in the same direction, using additivity. The jumps now alternate, starting and ending with an increase. If there are at least 3 jumps, a shortest jump can be chosen in the interior, since the path stays in $[0,d]$. Write the 3 lengths around it as $a,c,b$. We can replace them by a single jump of length $a+b-c\in D$, in the direction of the outer jumps. Repeating gives $d\in D$, a contradiction.
+
+Color the component of $0$ blue and the rest red. Give the edge $[i,i+1]$ the color of $i$. Compress each run of one color to a single edge. Since the end colors differ we get $2r$ edges of alternating colors. From the midpoint make $2r$ trips, going straight out and back, to distances
+\[
+ 1,2,\ldots,r-1,r,r,r-1,\ldots,2,1,
+ \qquad a_j=\min(j,2r+1-j).
+\]
+Alternate the sides, starting on the right for the first walk and on the left for the second. Only the middle 2 trips reach the ends.
+
+Keep just the color immediately to the right of the midpoint. Trip $j$ of the first walk and trip $j+1$ of the second go to the same side. For $j=r$ they agree. Otherwise the extra edge of the longer trip is at an even distance on the right or an odd distance on the left, so disappears. The 2 unmatched trips go one step left and back and disappear too. For the other color interchange the walks.
+
+Expand the runs again. The lists of oriented steps of each color still agree. Match the steps in order within each color. A crossing uses different colors, hence has an allowed distance. Translating the common starting vertex to $0$ finishes the proof.
+\end{proof}
+
+For instance, take $D=2\mathbb N$ and $d=3$. The starting vertex before translation is $2$. Here are the successive vertices of the 2 walks,
+\[
+ \begin{array}{c|rrrrrrrrrrrrr}
+ e&2&3&2&1&0&1&2&3&4&3&2&1&2\\
+ f&2&1&2&3&4&3&2&1&0&1&2&3&2 .
+ \end{array}
+\]
+The upward steps on $[0,1]$ and $[3,4]$ occur in opposite orders. We can mark just these 2 steps and arrange for all other steps to contribute the identity.
+
+\begin{lem}\label{walk}
+Let $t$ be invertible in a unital algebra, put $T(a)=tat^{-1}$ and write
+\[
+ x_i=a_i t,\qquad y_i=t^{-1}b_i.
+\]
+Assume $\sum_i a_i b_i=\sum_i b_i a_i=1$. If $[u,T^d(v)]=0$ for all $u,v$ among the $a_i,b_i$ and all $d\in L_D$, these elements satisfy the equations for $S^{N-1}_{F,[D]}$.
+\end{lem}
+\begin{proof}
+Moving all powers of $t$ to the right gives for any word the formula
+\[
+ x_{i_1}^{e_1}\ldots x_{i_l}^{e_l}
+ =T^{h_1}(c_1)\ldots T^{h_l}(c_l)t^{s_l},\qquad
+ c_r=\begin{cases}a_{i_r}&(e_r=+),\\ b_{i_r}&(e_r=-).\end{cases}
+\]
+In particular a downward step uses its lower endpoint too. Matched factors agree. Sort the factors into the desired order by adjacent interchanges of inverted pairs. Each interchange involves commuting elements by assumption. The 2 sphere equations follow from the sums.
+\end{proof}
+
+We will often take $a_1=b_1=1$ and $b_i=0$ for $i>1$. In this case labelling a string by $1$ makes its coefficient disappear altogether. For example, for the balanced word made of 2 upward steps followed by 2 downward steps we have
+\[
+ x_i x_j y_1 y_1=a_iT(a_j),\qquad x_i y_1 x_j y_1=a_i a_j .
+\]
+Thus we can choose which translates to multiply by choosing where the letters occur.
+
+\begin{prop}\label{cyclic}
+Let $D,E$ be forbidden sets satisfying the Arf condition.
+\begin{enumerate}
+\item For $N\geq2$, if $d>0$ belongs to $D-E$, there is a point in $S_D(d+1,F)$ outside $S_E(d+1,F)$.
+\item For $N\geq3$, if $0\in D-E$ and $m>0$ belongs to $D$, there is a point in $S_D(m+1,F)$ outside $S_E(m+1,F)$.
+\end{enumerate}
+Both constructions work over every field.
+\end{prop}
+\begin{proof}
+For the first assertion take a cyclic basis $e_0,\ldots,e_{d-1}$ and one extra vector $e_*$. With indices read modulo $d$, put
+\[
+ t e_j=e_{j+1},\qquad t e_*=e_*+e_0,\qquad P=E_{00}.
+\]
+In addition to $a_1=b_1=1$ take only $a_2=P$ nonzero. The image of $T^h(P)$ is the line $Fe_h$, and on the cyclic subspace $T^h(P)$ acts as $E_{hh}$. Thus products of 2 translates in either order vanish whenever their heights differ modulo $d$. All positive multiples of $d$ are forbidden in $D$, so Lemma~\ref{walk} applies. On the other hand
+\[
+ t^d e_*=e_*+\sum_{j=0}^{d-1}e_j,\qquad
+ T^d(P)=P-E_{0*},\qquad [P,T^d(P)]=-E_{0*}.
+\]
+In Lemma~\ref{crossing} for $E$, label the 2 extreme upward steps by $2$ and all other steps by $1$. The difference of the products is, up to sign, a translate of this nonzero commutator.
+
+For the second assertion use a cycle of length $m$ and put $te_*=e_*$. Take $a_2=E_{00}$ and $a_3=E_{0*}$. Again products between different sites vanish, and all multiples of $m$, including $0$, are forbidden in $D$. But for $E$ we have to impose
+\[
+ x_2 y_1 x_3=x_3 y_1 x_2,
+\]
+which fails since $a_2 a_3=a_3$ and $a_3 a_2=0$.
+\end{proof}
+
+The last construction leaves one case open. If $D=\{0\}$, the same recipe on a line works, but there is no positive period available. We will see that this difficulty is intrinsic.
+
+\section{The exceptional pair}
+
+Consider a solution of the relations for $D=\{0\}$. In the algebra generated by its coordinates let $P$ be the span of the balanced words staying at or above $0$, and $Q$ the span of those staying at or below it. Both are unital subalgebras. We have
+\[
+ [P,Q]=0,
+\]
+because interchanging such words crosses steps whose heights are respectively $\geq0$ and $\leq-1$. In particular $P$ commutes with every $y_i x_j$, and $Q$ with every $x_i y_j$.
+
+\begin{lem}\label{onto}
+For a point in $S_{\{0\}}(k,R)$ over a commutative ring $R$, the maps
+\[
+ \Phi(b)=\sum_i x_i b y_i,\qquad \Psi(b)=\sum_i y_i b x_i
+\]
+on $M_k(R)$ satisfy $\Phi(P)=P$ and $\Psi(Q)=Q$, with spans taken over $R$.
+\end{lem}
+\begin{proof}
+Clearly $\Phi(P)\subset P$. For $b\in P$ we can commute $b$ with $y_i x_j$ and obtain
+\[
+ \Phi(b)x_j=x_j b,\qquad y_j\Phi(b)=b y_j,\qquad \Psi\Phi(b)=b.
+\]
+Over a field, finite dimension now gives surjectivity on $P$. To see what happens over $R$, take the characteristic polynomial of $\Psi$ on the whole free module $M_k(R)$,
+\[
+ X^n+c_1X^{n-1}+\ldots+c_n,\qquad n=k^2.
+\]
+Apply Cayley--Hamilton to $\Phi^n(b)$. Since $\Psi$ undoes one application of $\Phi$ at a time, we obtain
+\[
+ b+c_1\Phi(b)+\ldots+c_n\Phi^n(b)=0.
+\]
+Thus $b\in\Phi(P)$. Interchanging $x,y$ proves the assertion for $Q$.
+\end{proof}
+
+The advantage of surjectivity is that $\Phi(b)$ commutes with all $x_i y_j$, by the first 2 identities in the proof. Thus $x_i y_j$ commutes with $P$ and also with $Q$. Every balanced word splits at its returns to $0$ into words from $P$ or $Q$. Consequently $x_i y_j$ is central in the algebra of balanced words, and so is $y_i x_j$ by symmetry.
+
+\begin{thm}\label{exception}
+For every commutative ring $R$ and all $N,k$ we have
+\[
+ S_{\{0\}}(k,R)=S_{\emptyset}(k,R).
+\]
+In particular the $2$ representation schemes agree over $\mathbb Z$ in each size.
+\end{thm}
+\begin{proof}
+Take a point on the left. If $W$ has degree $-1$, we can exchange $2$ upward steps at the same height. Indeed, by the centrality just proved,
+\[
+ \begin{aligned}
+ x_i W x_j
+ &=\sum_l (x_i W)(x_j y_l)x_l
+ =\sum_l x_j(y_l x_i)(W x_l)\\
+ &=\sum_l x_j(W x_l)(y_l x_i)=x_j W x_i.
+ \end{aligned}
+\]
+The same argument exchanges $2$ downward steps at the same height.
+
+Now take a relation for $\emptyset$. At each height match the first visit on the left with the first on the right, the second with the second, and so on. The signs match, since visits to an edge alternate in direction and the initial side of the edge is fixed. With this matching we have a relation for $\{0\}$. To recover the prescribed matching we need only permute labels among visits of the same height and direction on the right. The exchanges above do this. The reverse inclusion follows from the defining lists.
+\end{proof}
+
+We can now read the order on the whole family from the finite matrix points.
+
+\begin{thm}\label{order}
+Let $N\geq3$ and put $D'=D$ if $D$ contains a positive distance and $D'=\emptyset$ otherwise. For any field $F$ we have
+\[
+ S_D(k,F)\subset S_E(k,F)\text{ for every }k
+ \quad\Longleftrightarrow\quad D'\subset E'.
+\]
+This is also equivalent to the same inclusions over every commutative ring.
+\end{thm}
+\begin{proof}
+If $D'\subset E'$, each relation for $E'$ is a relation for $D'$, and we can use Theorem~\ref{exception}. Conversely a positive distance in $D'-E'$ is detected by Proposition~\ref{cyclic}. If $0\in D'-E'$, then $D'$ contains a positive distance as well. Use the second construction of that proposition with $D',E'$ and apply Theorem~\ref{exception} again.
+\end{proof}
+
+The requirement $N\geq3$ for detecting distance zero has a simple explanation. For $N=2$ the sphere equations alone give
+\[
+ x_1 y_1 x_2=(1-x_2 y_2)x_2=x_2(1-y_2 x_2)=x_2 y_1 x_1.
+\]
+Exchanging indices and signs gives all the corresponding triple exchanges. Thus all $x_i y_j$ commute with one another, by exchanging first the $x$'s and then the $y$'s in a product of length 4. In the case $D=\{0\}$ they commute with every primitive upper excursion $x_l b y_s=\Phi(b)x_l y_s$, $b\in P$. The same holds on the other side. The proof of Theorem~\ref{exception} therefore works for $N=2$ in any algebra, without a finiteness assumption.
+
+\section{The ideal missed by matrices}
+
+The last argument raises a question for $N\geq3$. Could the 2 sets of equations already agree in the universal algebra? We first see why this is impossible.
+
+\begin{prop}\label{line}
+For $N\geq3$ the element
+\[
+ x_2 y_1 x_3-x_3 y_1 x_2
+\]
+is nonzero in $B_{\{0\}}$. It vanishes under every finite matrix point.
+\end{prop}
+\begin{proof}
+Use a basis $e_h$, $h\in\mathbb Z$, together with $e_*$. Let $te_h=e_{h+1}$ and $te_*=e_*$. As in Proposition~\ref{cyclic}, use $a_1=b_1=1$, $a_2=E_{00}$ and $a_3=E_{0*}$, with the remaining coefficients zero. Now all translates at distinct heights commute. By Lemma~\ref{walk} we have a representation of $B_{\{0\}}$, and the displayed element has image $E_{0*}t\ne0$. The finite matrix assertion follows from Theorem~\ref{exception}.
+\end{proof}
+
+To determine the whole ideal we need a faithful model for the smaller sphere. Put independent commuting variables at each height and impose one scalar sphere equation there. More precisely, let
+\[
+ C=F[a_{ih},b_{ih}\mid 1\leq i\leq N,\ h\in\mathbb Z]
+ \Big/\left(\sum_i a_{ih}b_{ih}-1\ \Big|\ h\in\mathbb Z\right).
+\]
+Write $T$ for the shift increasing $h$ by one. We use the algebra $C[t,t^{-1};T]$ of finite sums $\sum_s c_s t^s$ with multiplication given by $tc=T(c)t$.
+
+\begin{lem}\label{faithful}
+The map
+\[
+ B_{\emptyset}\to C[t,t^{-1};T],\qquad x_i\to a_{i0}t,\qquad y_i\to t^{-1}b_{i0}
+\]
+is injective. Its degree zero part has image generated by the products $a_{ih}b_{jh}$ at all heights $h$.
+\end{lem}
+\begin{proof}
+Lemma~\ref{walk} gives the map. Group a linear combination of words by endpoint $s$. We can treat each group separately since the powers of $t$ are independent over $C$.
+
+For a fixed endpoint, the difference between the upward and downward counts on each edge is fixed. We can make the counts agree for all the words in the group. Indeed take the maximum upward count on each edge, and likewise for the downward counts. The missing steps on each edge come in opposite pairs. Insert such pairs by using
+\[
+ 1=\sum_i x_i y_i\qquad\text{or}\qquad 1=\sum_i y_i x_i
+\]
+at a visit to the appropriate vertex. To reach any new edges, work outwards from $0$. The target edges form an interval, so each next vertex becomes available. This replaces each word by a sum of words with the prescribed counts.
+
+Before imposing the equations of $C$, the resulting coefficients of $t^s$ are monomials of fixed degrees in the $a$'s and in the $b$'s at each height. Two equal monomials come from equal elements of $B_{\emptyset}$, since we can match all their steps by sign, height and index.
+
+No linear independence is lost on this space by imposing the scalar equations. In the rational function field in independent variables make the substitution
+\[
+ a_{ih}\to a_{ih},\qquad b_{ih}\to b_{ih}\Big/\sum_j a_{jh}b_{jh}.
+\]
+It satisfies the equations and divides all our monomials by the same nonzero polynomial. This proves injectivity.
+
+For $s=0$ the upward and downward counts agree at each height, so every monomial is a product of the indicated factors. To obtain one factor by itself, go from $0$ to $h$, traverse the edge upwards with label $i$ and back with label $j$, then retrace the route home. Give each step of the route and its return the same label and sum independently over these labels. All factors from the route disappear, leaving $a_{ih}b_{jh}$.
+\end{proof}
+
+Geometrically, each height thus contributes a matrix $p=(a_i b_j)$ of rank one with $Tr(p)=1$, hence an idempotent. We recognize the even algebra of Theorem~\ref{twomodel}, now with one copy for every integer. For instance, on the chart $p_{ll}\ne0$ we can recover a factorization by taking $a_i=p_{il}/p_{ll}$ and $b_j=p_{lj}$. The charts cover since the diagonal entries sum to one.
+
+\begin{thm}\label{radical}
+Over every field $F$ the finite matrix points of $B_{\emptyset}$ separate its elements. For $N\geq3$ we have
+\[
+ \bigcap_{k\geq1}\ \bigcap_{\pi\in S_{\{0\}}(k,F)}\ker\pi
+ =\ker(B_{\{0\}}\to B_{\emptyset})\ne0.
+\]
+Thus the exceptional quotient accounts for the entire ideal missed by the matrices.
+\end{thm}
+\begin{proof}
+Take a nonzero element in the model of Lemma~\ref{faithful}. Choose a period $l$ larger than the span of the heights occurring in its coefficients and larger than the span of its powers of $t$. Identifying heights modulo $l$ leaves at least one coefficient nonzero, since all the sites used are distinct modulo $l$.
+
+We can evaluate the coefficients at scalar points over a finite extension $K/F$ keeping this coefficient nonzero. Indeed the substitution in the proof of the lemma gives a nonzero rational function for the chosen coefficient after equalizing counts. Choose values in an algebraic closure avoiding the zeros of its numerator and denominators. Only finitely many values are needed, so they generate a finite extension.
+
+Represent $c\in C$ by the diagonal matrix with entries given by evaluating $T^j(c)$, $j\in\mathbb Z/l\mathbb Z$, using these periodic values. Let $t$ act on functions by $(t\xi)(j)=\xi(j+1)$. This respects the multiplication rule. Different powers occurring in the sum occupy disjoint cyclic diagonals, and the chosen coefficient survives at $j=0$. Restriction of scalars gives a matrix over $F$ of size $l[K:F]$.
+
+By Theorem~\ref{exception} every finite matrix point for $\{0\}$ factors through this quotient. Separation on the quotient and Proposition~\ref{line} give the result.
+\end{proof}
+
+\section{The alternating sphere}
+
+Take $D=\mathbb N$. Only distance zero is allowed. Two steps of different heights must keep their order. A permutation can therefore act only within runs of consecutive steps at one height. Such a run alternates, so its steps of either sign can be permuted by exchanges at distance two in the word. The full relations reduce to
+\[
+ x_i y_j x_l=x_l y_j x_i,\qquad
+ y_i x_j y_l=y_l x_j y_i.
+\]
+We will show that finite matrices separate this algebra over every field. The starting point is the free product used in \cite{bb} to distinguish the spheres $X_{\mathbb N}$ and $X_{D_2}$. The map constructed there becomes invertible after adjoining the flip on the source.
+
+\begin{thm}\label{crossprod}
+Let $H$ be the half-liberated algebra of Theorem~\ref{collapse}. We have an isomorphism
+\[
+ B_{\mathbb N}\rtimes\mathbb Z_2\simeq (H*H)\rtimes\mathbb Z_2
+\]
+where the generator $g$ of $\mathbb Z_2$ exchanges $x_i,y_i$ on the left and the $2$ copies of $H$ on the right. The formula holds as well for the compact versions, with the full unital free product.
+\end{thm}
+\begin{proof}
+Write $r_i,s_i$ for the generators of the $2$ copies of $H$. Send $x_i\mapsto r_i g$, $y_i\mapsto s_i g$, $g\mapsto g$. For example $x_i y_j x_l$ goes to $r_i r_j r_l g$ and $\sum_i x_i y_i$ goes to $\sum_i r_i^2$. The inverse is $r_i\mapsto x_i g$, $s_i\mapsto y_i g$, $g\mapsto g$. Indeed $(x_i g)(x_j g)(x_l g)=x_i y_j x_l g$ and $\sum_i(x_i g)^2=1$, and likewise with $x,y$ exchanged. Both compositions fix the generators. In the compact case $(x_i g)^*=g y_i=x_i g$, and likewise for $y_i g$. Thus the maps also work for the universal $C^*$-algebras.
+\end{proof}
+
+We say that an algebra is residually finite dimensional if the intersection of the kernels of its finite dimensional representations is zero. For a $C^*$-algebra we use $*$-representations throughout.
+
+\begin{thm}\label{rfd}
+The algebra $B_{\mathbb N}$ is residually finite dimensional over every field $F$. The same holds for $C(X_{\mathbb N})$ over $\mathbb C$.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{twomodel} and the discussion following it, finite matrices separate $H$. Here is a direct proof that this passes to $H*H$. Give each factor the character $v_i\mapsto\delta_{i1}$. A nonzero element is a finite sum of alternating tensors of elements of the two augmentation ideals, possibly with a constant term. Choose finite-dimensional quotient algebras of the factors, retaining their characters and injective on the finite spans of the entries used. This is possible by taking a finite direct sum of separating representations and the character. The alternating tensor description keeps the given element nonzero in the new free product.
+
+Now both factors $A,B$ are finite dimensional. Inside their free product let $V$ span $1$ and all suffixes of the chosen words. On $AV+BV$ extend the action of $A$ on $AV$ by its character on a complement. Independently extend the action of $B$ on $BV$ in the same way. These actions define a finite representation of the free product. Applied to $1$, the chosen words still give their original values, by construction of $V$.
+
+For an algebra $A$ with an involutive automorphism $\sigma$ the crossed product embeds into $M_2(A)$ by
+\[
+ a+b g\to \begin{pmatrix}a&b\\\sigma(b)&\sigma(a)\end{pmatrix}.
+\]
+This holds even in characteristic 2. Apply this to $H*H$, use Theorem~\ref{crossprod} and restrict to $B_{\mathbb N}$. In the compact case $H$ is replaced by the universal real half-liberated sphere $C^*$-algebra. Its finite matrices separate by the faithful model of Bichon \cite{bichon}. Use the free product theorem of Exel and Loring \cite{el} and the same finite group embedding.
+\end{proof}
+
+\section{Charts and separating sizes}
+
+We return to the size question. Our examples were obtained by translating coefficients along a walk. We will see that many matrix points admit precisely this description. Given a solution of the sphere equations in $M_k(R)$, let
+\[
+ C=R\langle x_i y_j\mid 1\leq i,j\leq N\rangle\subset M_k(R)
+\]
+denote the unital algebra generated by the round trips on the first edge. We will use alternating words on that edge to vary the labels of a crossing.
+
+\begin{lem}\label{expand}
+In a relation for $D$ one can replace any matched pair of upward steps, on the $2$ sides, by the same linear combination of words
+\[
+ x_{i_1}y_{j_1}\ldots x_{i_l}y_{j_l}x_s,\qquad l\geq0.
+\]
+The corresponding assertion holds for downward steps with $x,y$ interchanged.
+\end{lem}
+\begin{proof}
+For a single word match the new steps in order. All of them have the height of the old step, and there are no new crossings inside the replacement. Each crossing with another step therefore has its old distance. The assertion follows by linearity in the label on each string.
+\end{proof}
+
+Consider the open set where some linear combinations $t=\sum_i u_i x_i$ and $w=\sum_i v_i y_i$ are invertible. We can work over any commutative ring on which these inverses exist.
+
+\begin{thm}\label{chart}
+On this open set put $T(c)=tct^{-1}$. A solution of the sphere equations is a point for $D$ precisely when
+\[
+ [C,T^d(C)]=0\qquad(d\in L_D).
+\]
+Here commutation is required for every pair of elements of the indicated algebras.
+\end{thm}
+\begin{proof}
+By Cayley--Hamilton, $(tw)^{-1}$ is a polynomial in $tw$ over $R$. Thus
+\[
+ t^{-1}=w(tw)^{-1},\qquad a_i=x_i t^{-1}\in C,\qquad b_i=t y_i\in C.
+\]
+The coefficients satisfy both sphere sums, so sufficiency follows from Lemma~\ref{walk}.
+
+Conversely, we can substitute $t$ on upward steps and $t^{-1}$ on downward steps by Lemma~\ref{expand}. On a chosen upward step we can also substitute $ct$ for any $c\in C$. For $d>0$ in $L_D$, take the walks in Lemma~\ref{crossing}. Mark the extreme upward steps with $ct,c't$, leaving all other steps equal to $t$ or $t^{-1}$. If the lowest height is $h$, we get
+\[
+ T^h(c)T^{h+d}(c')=T^{h+d}(c')T^h(c).
+\]
+Apply $T^{-h}$. Negative distances follow by interchanging $c,c'$. When $0\in L_D$ the same substitutions in the reversal of $+-+$ give $cc't=c'ct$, as required.
+\end{proof}
+
+The open set in this theorem is particularly useful when $0\notin D$. In this case interchanging 2 words of type $+-$ is allowed, so $C$ is commutative. We next explain how to choose $t,w$ without any assumption on the number of elements of the field.
+
+\begin{prop}\label{generic}
+If the matrices $x_i y_j$ commute modulo every maximal ideal of $R$ and $\sum_i x_i y_i=1$, there is an injective extension of commutative rings $R\to R'$ over which
+\[
+ t=\sum_i u_i x_i,\qquad w=\sum_i v_i y_i
+\]
+are both invertible for suitable $u_i,v_i\in R'$.
+\end{prop}
+\begin{proof}
+Take independent variables $u_i,v_i$, put $f=\det(tw)$ and invert $f$ in the polynomial ring over $R$. Modulo every maximal ideal of $R$ this polynomial is nonzero. Indeed, over an algebraic closure of the residue field, simultaneously triangularize the commuting $x_i y_j$. This can be done by taking a common eigenvector and continuing on the quotient. Each diagonal entry of
+\[
+ tw=\sum_{i,j}u_i v_j x_i y_j
+\]
+is a nonzero polynomial since the coefficients of the $u_i v_i$ there sum to one. The determinant is the product of these entries.
+
+Thus for every $n\geq1$ the coefficients of $f^n$ generate the unit ideal of $R$. In particular $rf^n=0$ for $r\in R$ implies $r=0$, so $R$ embeds in the localization. Both determinants are units there.
+\end{proof}
+
+How many successive translates of $C$ have to commute with $C$ before all of them do? A direct application of Cayley--Hamilton to $T$ would use a space of dimension $k^2$. Keeping the left and right multiplications separate gives the following shorter recurrence.
+
+\begin{lem}\label{rec}
+Let $t\in M_k(R)$ be invertible over a commutative ring, with $T(b)=tbt^{-1}$. For any $a,b\in M_k(R)$, if
+\[
+ [a,T^d(b)]=0
+\]
+for $2k-2$ consecutive integers $d$, the same holds for all $d\in\mathbb Z$.
+\end{lem}
+\begin{proof}
+The case $k=1$ is clear. Write $S$ for the forward shift on sequences, $(Sz)_d=z_{d+1}$, and $L_u,R_u$ for left and right multiplication by $u$. With $\chi_u$ the characteristic polynomial of $u$, put
+\[
+ P(S)=\chi_t(SR_t),\qquad Q(S)=\chi_{t^{-1}}(SL_{t^{-1}}).
+\]
+The coefficients commute with one another and with $T$. By Cayley--Hamilton we have
+\[
+ P(1)=\chi_t(R_t)=0,\qquad Q(T)=\chi_{t^{-1}}(R_{t^{-1}})=0.
+\]
+Thus both quotients in the following product are polynomials, obtained by monic division,
+\[
+ H(S)=\frac{P(S)}{S-1}\cdot\frac{Q(S)}{S-T}.
+\]
+We claim that $H(S)$ annihilates the sequence $z_d=[a,T^d(b)]$.
+
+Take first $t=diag(\lambda_1,\ldots,\lambda_k)$ over $\mathbb C$, with distinct eigenvalues. On the matrix unit $E_{ij}$ the roots of $P,Q$ are respectively $\lambda_s/\lambda_j,\lambda_i/\lambda_s$ for $1\leq s\leq k$. On the other hand
+\[
+ (z_d)_{ij}=\sum_s\left(a_{is}b_{sj}\left(\frac{\lambda_s}{\lambda_j}\right)^d
+ -b_{is}a_{sj}\left(\frac{\lambda_i}{\lambda_s}\right)^d\right).
+\]
+For $i\ne j$ the roots $1,\lambda_i/\lambda_j$ occur in both lists, so removing one copy of each leaves every required root. For $i=j$ we remove both copies of $1$, but the terms with $s=i$ cancel. This proves the claim in the diagonal case.
+
+By conjugation the claim holds for every complex matrix $t$ with distinct nonzero eigenvalues. For fixed $d$ the entries of $(H(S)z)_d$ are polynomials with integer coefficients in the entries of $a,b,t$ and $1/\det t$. Clearing denominators and using density gives polynomial identities over $\mathbb Z$, hence the claim over $R$.
+
+Finally $H$ has degree $2k-2$, with invertible leading and constant coefficients since $t$ is invertible. We can therefore propagate the given zeros both forwards and backwards.
+\end{proof}
+
+We get the following size formula. The first forbidden distance suffices, whatever happens further along the line.
+
+\begin{thm}\label{sharp}
+Let $N\geq2$, $0\notin D$ and $m=\min D$ for a nonempty forbidden set $D$. Then
+\[
+ S_D(k,R)=S_{\emptyset}(k,R)\qquad(1\leq k\leq m)
+\]
+for every commutative ring $R$. Over every field $F$, at size $m+1$ there is a point for $D$ outside every sphere allowing distance $m$.
+\end{thm}
+\begin{proof}
+Extend $R$ by Proposition~\ref{generic} and apply Theorem~\ref{chart}. For $a,b\in C$ the commutators $[a,T^d(b)]$ vanish for
+\[
+ d=-m+1,\ldots,m-1.
+\]
+We have $2m-1$ consecutive zeros. When $k\leq m$, Lemma~\ref{rec} gives their vanishing at every distance. Theorem~\ref{chart} now gives the relations for $\emptyset$. These descend to $R$ by injectivity. For the last assertion use the point of Proposition~\ref{cyclic} with $d=m$. Its matrices depend only on $m$.
+\end{proof}
+
+In particular, for $D_m=\{m,m+1,\ldots\}$ the first difference between $D_m$ and $D_{m+1}$ occurs at size $m+1$. We can see it on a single relation. Put
+\[
+ U=x_2y_1,\qquad V=x_1^m x_2 y_1^{m+1}.
+\]
+Exchanging $U,V$ is allowed for $D_{m+1}$, since every edge of $V$ is at distance at most $m$ from the edge of $U$. In our model for $D_m$ we get
+\[
+ U=P,\qquad V=P-E_{0*},\qquad UV-VU=-E_{0*}.
+\]
+For $m=2$, for instance, the whole point is given by $x_1=t$, $y_1=t^{-1}$, $x_2=Pt$, $y_2=0$ with
+\[
+ t=\begin{pmatrix}0&1&1\\1&0&0\\0&0&1\end{pmatrix},\qquad
+ P=\begin{pmatrix}1&0&0\\0&0&0\\0&0&0\end{pmatrix},
+\]
+and any further coordinates zero.
+
+\section{Triangular matrix points}
+
+Let us now stay near the scalar point $\varepsilon$ given by $x_1=y_1=1$ and all other coordinates zero. We ask for a flag preserved by the coordinates, with $\varepsilon$ on each successive quotient. In a basis adapted to the flag we get the following problem.
+
+\begin{defn}
+We write $U_D(k,F)$ for the points of $S_D(k,F)$ for which all coordinates are upper triangular and
+\[
+ x_1-1,\quad y_1-1,\quad x_i,\quad y_i\quad(i>1)
+\]
+are strictly upper triangular. We call these the triangular points at $\varepsilon$.
+\end{defn}
+
+Write $J$ for the strictly upper triangular matrices. Since $x_1,y_1$ are units we are in the chart of Theorem~\ref{chart}, with $t=x_1$. Put $a_i=x_i t^{-1}$ and $b_i=t y_i$. Then
+\[
+ t\in 1+J,\qquad a_1=1,\qquad
+ b_1=1-\sum_{i>1}a_i b_i,\qquad \sum_{i>1}[a_i,b_i]=0.
+\]
+The remaining $a_i,b_i$ belong to $J$. They generate $C$ as a unital algebra, since they belong to $C$ by the chart calculation and $x_i y_j=a_i b_j$. We can therefore test commutation using just these generators.
+
+The relevant functions of the distance are integer binomial coefficients. For $d\in\mathbb Z$ we use the expansion of $(1+X)^d$ in $\mathbb Z[[X]]$ and then take coefficients in $F$. This works for negative $d$ and involves no division in $F$.
+
+\begin{lem}\label{binom}
+For $k\geq3$, $t\in1+J$ and $u,v\in J$ we have
+\[
+ [u,T^d(v)]=\sum_{j=0}^{k-3}\binom dj [u,(T-1)^j(v)]
+\]
+for all $d\in\mathbb Z$, with $T(v)=tvt^{-1}$.
+\end{lem}
+\begin{proof}
+For $v\in J^s$ we have $(T-1)(v)=[t-1,v]t^{-1}\in J^{s+1}$. Thus the binomial expansion of $T^d$ terminates on $J$, and the commutator with $u$ kills the terms with $j+2\geq k$.
+\end{proof}
+
+Define a row vector and a subspace of $F^{k-2}$ by
+\[
+ v_k(d)=\left(\binom d0,\binom d1,\ldots,\binom d{k-3}\right),\qquad
+ V_k(D)=span_F\{v_k(d)\mid d\in L_D\}.
+\]
+It is important here to use both signs in $L_D$. Exchanging the roles of the 2 matrices replaces the relative distance $d$ by $-d$.
+
+\begin{thm}\label{test}
+For $N\geq3$ and $k\geq3$ we have
+\[
+ U_D(k,F)\subset U_E(k,F)\quad\Longleftrightarrow\quad V_k(E)\subset V_k(D).
+\]
+In sizes $1,2$ all the triangular point sets agree.
+\end{thm}
+\begin{proof}
+If the subspaces satisfy the indicated inclusion, Lemma~\ref{binom} extends the commutations for $L_D$ to $L_E$. Apply Theorem~\ref{chart}. In sizes at most 2 the products of any 2 strictly upper triangular matrices are zero.
+
+Conversely, choose $d_0\in L_E$ with $v_k(d_0)\notin V_k(D)$. There is a linear form vanishing on $V_k(D)$ and nonzero on this row. In other words, we have
+\[
+ f(d)=\sum_{j=0}^{k-3}\lambda_j\binom dj,\qquad
+ f|_{L_D}=0,\qquad f(d_0)\ne0.
+\]
+We realize this function as a single matrix entry. Set $s=k-2$, take the upper Jordan block $H=1+M$ of size $s$ with ones on the superdiagonal, and put $c=e_s$. Choose the row $\lambda$ by $\lambda M^j c=\lambda_j$ for $0\leq j<s$. This is possible since the $M^j c$ form the reversed standard basis.
+
+In block sizes $1,s,1$ put
+\[
+ t=\begin{pmatrix}1&0&0\\0&H&0\\0&0&1\end{pmatrix},\qquad
+ a_2=\begin{pmatrix}0&\lambda&0\\0&0&0\\0&0&0\end{pmatrix},\qquad
+ a_3=\begin{pmatrix}0&0&0\\0&0&c\\0&0&0\end{pmatrix}.
+\]
+As before, $a_1=b_1=1$ and all unspecified coefficients vanish. We get
+\[
+ [a_2,T^d(a_3)]=f(d)E_{1k},\qquad
+ [a_3,T^d(a_2)]=-f(-d)E_{1k},
+\]
+since $\lambda H^d c=f(d)$. Translates of $a_2$ commute among themselves, and likewise for $a_3$. Thus we have a point for $D$, and Theorem~\ref{chart} excludes it for $E$.
+\end{proof}
+
+The tail examples now give a second exact size formula, with no restriction on the characteristic.
+
+\begin{thm}\label{twice}
+For $N\geq3$ the first size at which $U_{D_m}(k,F)$ differs from $U_{\emptyset}(k,F)$ is
+\[
+ k=2m+2.
+\]
+At this size it already differs from $U_{D_{m+1}}(k,F)$.
+\end{thm}
+\begin{proof}
+Any $r$ consecutive integers give a matrix $(\binom{d}{j})$ with $0\leq j<r$ of determinant one, with rows in increasing order. Indeed, subtract each preceding row starting at the bottom, use Pascal's identity and expand along the first column. This proves the assertion by induction over $\mathbb Z$.
+
+Now $L_{D_m}$ consists of $2m-1$ consecutive integers. Its rows span $F^{k-2}$ for $k-2\leq2m-1$. At $k=2m+2$ the next row, with $d=m$, is independent of them. Apply Theorem~\ref{test}.
+\end{proof}
+
+We now let $k$ vary. In positive characteristic the binomial functions are periodic.
+
+\begin{thm}\label{local}
+For $N\geq3$ the inclusions $U_D(k,F)\subset U_E(k,F)$ hold for all $k$ under exactly the following conditions.
+\begin{enumerate}
+\item In characteristic zero, $L_D$ is infinite or $L_E\subset L_D$.
+\item In characteristic $p>0$, $L_E$ is contained in the closure of $L_D$ in $\mathbb Z_p$.
+\end{enumerate}
+Thus in characteristic $p$ equality amounts to equality of closures.
+\end{thm}
+\begin{proof}
+In characteristic zero the functions $\binom dj$, $0\leq j\leq k-3$, are a basis of the polynomials of degree at most $k-3$. A polynomial vanishing on an infinite set is zero. For finite $L_D$ the polynomial
+\[
+ f(d)=\prod_{l\in L_D}(d-l)
+\]
+vanishes exactly there among the integers. This proves the first assertion by Theorem~\ref{test}, including the empty product case.
+
+In characteristic $p$, choose $q=p^a>k-3$. The identity $(1+X)^q=1+X^q$ over $F$ gives
+\[
+ v_k(d+q)=v_k(d)
+\]
+for all integers $d$. Thus every integer in the closure of $L_D$ has the same row as some element of $L_D$ at any fixed size.
+
+Conversely, if $d_0\in L_E$ is outside the closure, some residue class $d_0+q\mathbb Z$ misses $L_D$, with $q$ a power of $p$. At $k=q+2$ the rows of a complete set of consecutive residues form a basis, by the determinant calculation above. The row at $d_0$ is therefore outside $V_k(D)$. Theorem~\ref{test} proves the assertion.
+\end{proof}
+
+For finite $L_D$ in characteristic zero the proof gives a little more. The first size at which a triangular point can violate an additional distance is $|L_D|+3$, since a polynomial of smaller degree than $|L_D|$ cannot vanish at all these distinct integers unless it is zero. A single point obtained from the displayed product violates every additional distance.
+
+For an example where the characteristic matters, take a prime $p$ and forbid
+\[
+ D=p\mathbb N_0=\{0,p,2p,\ldots\},\qquad L_D=\mathbb Z-p\mathbb Z.
+\]
+In characteristic zero the triangular points agree with those for $\emptyset$ in all sizes. The same holds in characteristic $l$ for any prime $l\ne p$, since each residue class modulo $l^a$ contains integers prime to $p$. In characteristic $p$ the first difference occurs at $p+2$. Indeed the rows for $1,\ldots,p-1$ span in lengths up to $p-1$, and at length $p$ the residue $0$ supplies the missing row.
+
+\section{Separation at a scalar point}
+
+Do the triangular matrix points separate the elements of the coordinate algebra? In the case of a Hopf algebra at the counit this question is related to distribution separation. Bichon \cite{dist} proved that the universal cosovereign Hopf algebras of Kac type have this property over every field. We will adapt his method to the free sphere and then use 2 different shift constructions.
+
+Put $\varepsilon(x_i)=\varepsilon(y_i)=\delta_{i1}$ and $I_D=\ker\varepsilon$ in $B_D$. We have
+\[
+ \bigcap_{k\geq1}\ \bigcap_{\pi\in U_D(k,F)}\ker\pi
+ =\bigcap_{r\geq1}I_D^r.
+\]
+Indeed triangular points of size $k$ kill $I_D^k$. Conversely $B_D/I_D^r$ is finite dimensional, since it is spanned by words of length below $r$ in the shifted generators. Its regular action, in a basis adapted to the ideal powers, is triangular with diagonal $\varepsilon$.
+
+\begin{prop}\label{freeweight}
+For the free sphere $D=\mathbb N_0$ with $N\geq2$, use
+\[
+ a=x_1-1,\qquad z=x_1+y_1-2,\qquad b=x_2-a,\qquad c=y_2-a
+\]
+and the unchanged $x_i,y_i$ for $i\geq3$. Give $z$ weight $2$ and the other letters weight $1$. The words avoiding $ac,ab$ are a basis of $B_D$. Those of weight at least $r$ are a basis of $I_D^r$.
+\end{prop}
+\begin{proof}
+The sphere sums become
+\[
+ \begin{aligned}
+ z+az+ac+ba+bc+\sum_{i\geq3}x_i y_i&=0,\\
+ z+za+ab+ca+cb+\sum_{i\geq3}y_i x_i&=0.
+ \end{aligned}
+\]
+Use degree lexicographic order with $a>b>c$ above the other letters. The leading words $ac,ab$ have no overlaps. Thus by Bergman's diamond lemma \cite{bergman} the words avoiding both are a basis. The relations give $z\in I_D^2$, so every word of weight at least $r$ belongs to $I_D^r$. Conversely reduction never decreases weight. A product of $r$ elements of $I_D$ has therefore only basis terms of weight at least $r$.
+\end{proof}
+
+We pass to the opposite end of the family. We have already separated elements using periodic points. We now need all diagonal entries to be prescribed in advance.
+
+\begin{prop}\label{empsep}
+Over any field $F$, every nonzero element of $B_\emptyset$ survives at a triangular point based at $\varepsilon$.
+\end{prop}
+\begin{proof}
+Use the faithful model of Lemma~\ref{faithful}. In a nonzero sum $\sum_s c_s t^s$ take an interval of $l$ consecutive heights supporting the coefficients. In a power series ring use independent variables $X_{ij},Y_{ij}$ for $0\leq j<l$, omitting $Y_{1j}$. Substitute at all integer heights
+\[
+ a_{ih}=\delta_{i1}+\sum_j\binom hj X_{ij},\quad
+ b_{ih}=\sum_j\binom hj Y_{ij}\ (i>1),\quad
+ b_{1h}=\frac{1-\sum_{i>1}a_{ih}b_{ih}}{a_{1h}} .
+\]
+Binomial coefficients for negative $h$ are taken over $\mathbb Z$ first. This substitution is injective on the chosen sites. We use the dense chart $a_{1h}\ne0$ and the binomial matrix on consecutive integers has determinant 1 by successive differences. Shifting $h$ by 1 acts by $T(X_{ij})=X_{ij}+X_{i,j+1}$, and likewise on $Y$, with missing last terms zero.
+
+In the resulting representation let the coefficients act by multiplication and $t$ by $(1+w)T$ with $w$ a new variable fixed by $T$. The sum acts on $1$ by $\sum_s c_s(1+w)^s\ne0$. Indeed, the powers of $1+w$ with distinct integer exponents are linearly independent over the coefficient ring without $w$, as is seen by clearing negative powers. Some finite total degree truncation keeps this value nonzero. On each graded piece multiplication acts by constant terms and $T$ is unipotent, so a common triangular basis exists with the required diagonal.
+\end{proof}
+
+We next treat the alternating sphere. To retain the order of steps on different edges we replace the commuting copies of the scalar algebra by a free product. Recall the quadric algebra $Q$ of Theorem~\ref{twomodel}.
+
+\begin{lem}\label{freesite}
+The map
+\[
+ B_{\mathbb N}\to Q*F[t,t^{-1}],\qquad
+ x_i\to a_i t,\qquad y_i\to t^{-1}b_i
+\]
+into the unital free product is injective.
+\end{lem}
+\begin{proof}
+The sphere sums and alternating reversals hold immediately. Write $Q(h)=t^hQt^{-h}$ for the copy at height $h$. The target is the crossed product of the free product of these copies, for $h\in\mathbb Z$, by the shift. Both directions follow by sending the copy at $0$ to $Q$ and the shift to $t$, and conversely. In particular there are no relations between distinct copies beyond the common unit.
+
+Move all powers of $t$ to the right in a word. Each maximal run at a fixed height contributes a coefficient in one copy of $Q$. Its degree for the grading of $Q$ is $0,1$ or $-1$ according to its net step. The run starts from a specified endpoint and its steps alternate. For a fixed starting endpoint and a fixed net step, every linear dependence among these coefficients follows from the run relations. To see this, make the lengths equal by inserting sphere sums. At equal length the 2 counts of letters are fixed. Substitution $b_i\mapsto b_i/\sum_j a_j b_j$ into a rational function field gives all monomials the same denominator. Equality thus reduces to sorting the 2 types of letters separately, which the alternating reversals allow.
+
+Choose bases for the components of degrees $0,1,-1$ of $Q$, including $1$ in degree zero, and extend their union to a basis of $Q$. Lift each basis vector to a linear combination of alternating runs with the required starting endpoint. For degree zero either starting endpoint works. A scalar term deletes a returning run. Whenever this creates adjacent runs of the same height, merge them and repeat. Each such reduction decreases the number of runs.
+
+The surviving expressions give reduced free product words followed by a power of $t$. From vertex zero each recorded height specifies the edge and hence the direction of the first step. The degree specifies the ending vertex. Thus two equal reduced expressions lift to the same element. Linear independence of the reduced words proves injectivity.
+\end{proof}
+
+Here is the separation result. In its third case we will use the normal form for a free product once more, with complements of the scalar lines given now by augmentation ideals.
+
+\begin{thm}\label{atpoint}
+Let $N\geq2$. Over every field $F$ we have
+\[
+ \bigcap_{r\geq1}I_D^r=0\qquad
+ (D=\mathbb N_0,\ \emptyset,\ \mathbb N).
+\]
+Thus for each of these $3$ spheres the triangular points at $\varepsilon$ separate the elements of $B_D$.
+\end{thm}
+\begin{proof}
+The first 2 cases follow from Propositions~\ref{freeweight} and~\ref{empsep}. For the third use Lemma~\ref{freesite}. Augment $Q$ at $a_i=b_i=\delta_{i1}$ and set $t=1$. Both factors are separated by their augmentation powers, as seen by expanding on the chart $a_1\ne0$ and at $t=1$. For a given nonzero reduced sum, truncate each factor modulo a sufficiently high augmentation power so it survives. As in the proof of Theorem~\ref{rfd}, only finitely many factor entries matter.
+
+If both truncated augmentation ideals have $r$-th power zero, a product of $s$ augmentation elements in the free product is a sum of alternating tensors of total augmentation order at least $s$. Multiplication of adjacent entries in a single factor gives an element of order at least the sum or kills the term. In fact the augmentation ideal is spanned by nonempty alternating tensors in the factor ideals. Expanding the $s$ elements in this way proves the assertion term by term. In length $l$ the total order is at most $l(r-1)$ for a nonzero tensor. Thus no nonzero element of bounded length can lie in every power. Restricting to $B_{\mathbb N}$ proves the assertion.
+\end{proof}
+
+For the sets with many allowed distances we can now compute the whole ideal missed by the triangular points.
+
+\begin{cor}\label{triideal}
+Let $N\geq3$. In characteristic zero assume that $L_D$ is infinite, and in characteristic $p>0$ assume that $L_D$ is dense in $\mathbb Z_p$. Then
+\[
+ \bigcap_{r\geq1}I_D^r=\ker(B_D\to B_\emptyset).
+\]
+In particular this holds for $D=\{0\}$ in every characteristic.
+\end{cor}
+\begin{proof}
+Theorem~\ref{local} gives exactly the same triangular points for $D$ and $\emptyset$. Apply Theorem~\ref{atpoint} on the quotient.
+\end{proof}
+
+For example, take $D=2\mathbb N$ over $\mathbb C$. The triangular points at $\varepsilon$ cannot distinguish $D$ from $\emptyset$, whereas Proposition~\ref{cyclic} distinguishes them with matrices of size 3.
+
+\section{Three Hilbert series}
+
+How many independent coefficients do we see at each order around the point $x_1=y_1=1$, $x_i=y_i=0$ for $i>1$? With $I_D$ the ideal of this point in $B_D$, put
+\[
+ H_D(q)=\sum_{n\geq0}\dim_F(I_D^n/I_D^{n+1})q^n,\qquad I_D^0=B_D.
+\]
+We will count first on the free sphere, then allow crossings at distance zero, and finally allow all crossings compatible with the heights.
+
+\begin{thm}\label{hilbert}
+For $N\geq2$ over any field $F$, the Hilbert series at the indicated point are
+\[
+ \begin{aligned}
+ H_{\mathbb N_0}(q)&=\frac{1}{1-(2N-1)q+q^2},\\
+ H_{\mathbb N}(q)&=\frac{1}{(1-q)^{2N-2}-q},\\
+ H_{\emptyset}(q)&=H_{\{0\}}(q)=
+ \frac{1}{1-q}\prod_{j\geq1}\frac{1}{(1-q^j)^{2N-2}},
+ \end{aligned}
+\]
+where the infinite product is taken in $\mathbb Z[[q]]$.
+\end{thm}
+\begin{proof}
+For the free sphere use the basis of Proposition~\ref{freeweight}. There are $2N-1$ letters of weight $1$ and one of weight $2$. Append a letter to a basis word. The only forbidden endings are $ac,ab$, and either can be appended to any basis word with no earlier violation. Thus the series $H$ satisfies
+\[
+ H=1+\big((2N-1)q+q^2\big)H-2q^2H,
+\]
+giving the first formula.
+
+For the next $2$ cases work modulo $I_D^r$, for arbitrary $r\geq1$. This quotient is finite dimensional and both $x_1,y_1$ are invertible by the geometric series. Apply Theorem~\ref{chart} in the faithful regular representation, with
+\[
+ t=x_1=1+s,\qquad a_i=x_i t^{-1},\qquad b_i=t y_i,\qquad T(f)=tft^{-1}.
+\]
+We have $a_1=1$, $b_1=1-\sum_{i>1}a_i b_i$. Denote the $M=2N-2$ elements $a_i,b_i$ with $i>1$ by $c_1,\ldots,c_M$. They generate $C$, since they belong to it and $x_i y_j=a_i b_j$. Together with $s$ they generate the quotient, and all have zero constant term.
+
+For $D=\mathbb N$ the only condition of the chart is that the $c_i$ commute. Thus the quotient is the free product
+\[
+ F[c_1,\ldots,c_M]*F[s]
+\]
+truncated by killing words of length $\geq r$ in these generators. Indeed the assignment above gives a map from the truncated algebra. In the other direction use $x_i=a_i t$, $y_i=t^{-1}b_i$, with $a_1,b_1$ as above. Commutation gives both sphere sums and Lemma~\ref{walk} gives all the relations. This map kills $I_D^r$, and the $2$ maps are inverse. A basis word consists of a commutative monomial followed either by nothing or by $s$ and another basis word. Counting in all degrees gives $H=(1-q)^{-M}(1+qH)$, as desired.
+
+For $D=\emptyset$ the translates $T^h(c_i)$ commute for all $h\in\mathbb Z$. Introduce
+\[
+ z_{ij}=(T-1)^j(c_i),\qquad 1\leq i\leq M,\quad j\geq0.
+\]
+These commute, and $z_{ij}$ belongs to the image of $I_D^{j+1}$ because $(T-1)f=[s,f]t^{-1}$. Give $z_{ij}$ weight $j+1$ and $s$ weight $1$. The rule
+\[
+ s z_{ij}=(z_{ij}+z_{i,j+1})s+z_{i,j+1}
+\]
+moves $s$ to the right without decreasing weight. Thus the monomials $z^\alpha s^l$ of weight below $r$ span the quotient.
+
+To see independence use a commutative polynomial ring in variables $Z_{ij},w$ of the same weights as $z_{ij},s$, truncated at weight $r$. The substitution
+\[
+ U(Z_{ij})=Z_{ij}+Z_{i,j+1},\qquad U(w)=w
+\]
+is invertible since $U-1$ raises weight. Let $c_i$ act by multiplication by $Z_{i0}$ and let $t$ act by $(1+w)U$. Conjugation by $t$ on multiplication operators implements $U$, so all translates commute. As before we get a representation by Lemma~\ref{walk}. It kills $I_D^r$ since the $c_i$ and $s=t-1$ raise weight, and $t^{-1}$ preserves the filtration. Now $z_{ij}$ acts by multiplication by $Z_{ij}$ and $s^l(1)=w^l$. Applying our spanning monomials to $1$ gives the distinct monomials $Z^\alpha w^l$. This proves independence. Counting the basis for successive values of $r$ gives the infinite product.
+
+Finally the regular representation of $B_{\{0\}}/I_{\{0\}}^r$ factors through $B_\emptyset$ by Theorem~\ref{exception}. Hence the kernel of $B_{\{0\}}\to B_\emptyset$ is contained in every $I_{\{0\}}^r$. The quotients at each order are therefore isomorphic.
+\end{proof}
+
+The programs {\tt models.py} and {\tt charts.py} check these counts in low degrees, by reducing the free words and computing ranks of relations in the other $2$ cases. For example, at $N=3$ the first coefficients are
+\[
+ \begin{array}{c|rrrrrrr}
+ D\backslash n&0&1&2&3&4&5&6\\ \hline
+ \mathbb N_0&1&5&24&115&551&2640&12649\\
+ \mathbb N&1&5&19&69&250&907&3292\\
+ \emptyset,\{0\}&1&5&19&59&164&416&990
+ \end{array}
+\]
+Thus the free and alternating spheres separate at order $2$, and the alternating sphere and the one with all distances allowed separate at order $3$.
+
+\section{Compact spheres and periods}
+
+Let us come back to the original question over $\mathbb C$. Impose $y_i=x_i^*$, and denote the resulting matrix points by $S_D^*(k)$. Thus $S_D^*(k)$ consists of the $*$-representations of $C(X_D)$ in dimension $k$, recorded on the generators. Write $S_D^t(k)$ for the real points with $y_i=x_i^t$. The cyclic shifts have a unitary version.
+
+\begin{thm}\label{compact}
+For $N\geq3$ and $D',E'$ as in Theorem~\ref{order} we have
+\[
+ S_D^*(k)\subset S_E^*(k)\text{ for every }k
+ \quad\Longleftrightarrow\quad D'\subset E'.
+\]
+The same criterion holds for $S_D^t(k),S_E^t(k)$. For $D=\{0\}$ the universal sphere $C^*$-algebra has a nonzero element killed by every finite dimensional representation.
+\end{thm}
+\begin{proof}
+The inclusion for $D'\subset E'$ follows from Theorem~\ref{order}. For the converse take a cycle of $2d$ copies of $\mathbb C^2$ for a positive distance $d\in D'-E'$, and let $t$ shift the copies. Use the coefficients
+\[
+ (a_1,a_2,a_3)=\frac{1}{\sqrt3}(1,U,V),\qquad b_i=a_i^*,
+\]
+with other coordinates zero. Take $U,V$ equal to the identity except on copies $0,d$ respectively, where they are
+\[
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Translates can fail to commute only at odd multiples of $d$. Label the extreme upward steps in Lemma~\ref{crossing} for $E'$ by $2,3$ and all other steps by $1$. On the copy where the marks meet we obtain the 2 displayed matrices in opposite orders, up to a common nonzero scalar.
+
+For $0\in D'-E'$ take a cycle of any positive length in $D'$ and place both marks at $0$. The triple exchange fails. All these witnesses use real matrices, proving both versions. Finally, use the same marks on copy $0$ in $\ell^2(\mathbb Z)\otimes\mathbb C^2$ with the bilateral shift. This gives a bounded representation for $\{0\}$ in which $x_2 x_1^* x_3-x_3 x_1^* x_2$ survives. Theorem~\ref{exception} kills it in every finite size.
+\end{proof}
+
+For the tails $D_m$ the sharp size $m+1$ can also be attained with adjoints. Take the basis $e_0,\ldots,e_m$, let $P=E_{00}$ and use the unitary
+\[
+ t e_j=e_{j+1}\quad(0\leq j<m-1),\qquad
+ t e_{m-1}=\frac{e_0+e_m}{\sqrt2},\qquad t e_m=\frac{e_0-e_m}{\sqrt2}.
+\]
+Put $a_1=1/\sqrt2$, $a_2=(2P-1)/\sqrt2$, $b_i=a_i^*$, with remaining coefficients zero. For $1\leq d<m$ the ranges of $P$ and $T^d(P)$ are orthogonal. At $d=m$ the ranges are distinct and no longer orthogonal, so the projections fail to commute. Lemma~\ref{walk} and Theorem~\ref{chart} give the assertion. This also gives the sharp size for the real transpose models.
+
+We now determine which part of $X_{\emptyset}$ we see in each finite size. Recall from \cite{bb} that the closed quantum subspace $X^{(k)}$ of a compact quantum space $X$ is defined by
+\[
+ C(X^{(k)})=C(X)\Big/\bigcap_{\dim\pi\leq k}\ker\pi,
+\]
+with $\pi$ running over $*$-representations. Write $P_d=S^{N-1}_{\mathbb C,(d)}$ for the periodic sphere of \cite{mon}. Its relations are
+\[
+ z_i W z_j=z_j W z_i
+\]
+for all words $W$ of length $d-1$ in the coordinates $z_l$ without adjoints. Here $d=1$ gives the classical sphere. A closed union of quantum subspaces is defined by the intersection of their ideals.
+
+\begin{thm}\label{period}
+For $N\geq2$ and $k\geq1$ we have
+\[
+ X_{\{0\}}^{(k)}=X_{\emptyset}^{(k)}
+ =\bigcup_{d=1}^k P_d.
+\]
+Every irreducible representation of $C(X_{\emptyset})$ of dimension $d<\infty$ is given by a cyclic shift with scalar weights of period $d$.
+\end{thm}
+\begin{proof}
+The first equality follows from Theorem~\ref{exception}. Each $P_d$ lies inside $X_{\emptyset}$ and has a faithful model by matrices of size $d$ over a commutative function algebra, by \cite{bb,mon}. Evaluation separates that model. Thus the union is contained in $X_{\emptyset}^{(k)}$.
+
+Consider an irreducible $*$-representation of $C(X_{\emptyset})$ in dimension $d$. Write $z_i$ for the coordinate matrices. The algebra $A$ spanned by the balanced words is a commutative $*$-algebra. It acts diagonally on a sum of joint eigenspaces. On $A$ put
+\[
+ \alpha(f)=\sum_i z_i f z_i^*,\qquad \beta(f)=\sum_i z_i^* f z_i .
+\]
+Then $\alpha(f)z_j=z_j f$ by commutation of $f$ with $z_i^*z_j$ and the sphere sum. Likewise $\beta(f)z_j^*=z_j^*f$. Thus $\alpha(f)\alpha(g)=\sum_j z_j fg z_j^*$ and $\beta\alpha(f)=\sum_j z_j^*z_j f=f$. The same identities with $\alpha,\beta$ interchanged show that these maps are inverse automorphisms. Thus $z_i$ takes weight $\chi$ to $\chi\circ\alpha^{-1}$ and $z_i^*$ reverses this step. Irreducibility gives one cycle of weights.
+
+For one edge $E\to E'$ choose $z_i$ nonzero there, possible since $\sum_i z_i^*z_i=1$. Both $z_i^*z_i$ on $E$ and $z_i z_i^*$ on $E'$ are scalars. Thus the restriction is a nonzero multiple of a unitary. Each $z_j$ on this edge is proportional to it because $z_i^*z_j$ is scalar on $E$.
+
+The product of these unitaries around the cycle has an eigenvector. Its translates give one line in each weight space, invariant together under every $z_i,z_i^*$. Hence all weight spaces are lines. In this basis the $z_i$ are cyclic shifts with scalar weights of period $d$, so they satisfy the relations of $P_d$. Indeed, in $z_i W z_j$ the 2 outside letters use the same edge modulo $d$, so we can exchange their scalar coefficients. Every finite dimensional $*$-representation splits as a sum of irreducibles, proving the reverse inclusion.
+\end{proof}
+
+For example, size $3$ sees both $P_2$ and $P_3$. The choice $z_1=E_{12}$, $z_2=E_{21}$ with the other coordinates zero gives a point of $P_2$ violating the $P_3$ relation $z_1 z_2 z_1 z_2=z_2 z_2 z_1 z_1$.
+
+\begin{cor}\label{compactideal}
+For $N\geq3$ the ideal missed by finite matrices in the compact case is
+\[
+ \bigcap_{\dim\pi<\infty}\ker\pi
+ =\ker\big(C(X_{\{0\}})\to C(X_{\emptyset})\big)\ne0,
+\]
+where $\pi$ runs over the $*$-representations of $C(X_{\{0\}})$.
+\end{cor}
+\begin{proof}
+By \cite{mon} the closed union of the $P_d$ over all $d$ is $X_{\emptyset}$. Apply Theorem~\ref{period}. Nonvanishing follows from Theorem~\ref{compact}.
+\end{proof}
+
+Although 2 different spheres can give the same answer in every size, the successive subspaces of any one sphere are all distinct.
+
+\begin{prop}
+For $N\geq2$ and every $D$ we have $X_D^{(k)}\subsetneq X_D^{(k+1)}$ for all $k\geq1$.
+\end{prop}
+\begin{proof}
+Put $d=k+1$. Let $t$ be a cyclic permutation matrix of size $d$ with $t_{12}=1$. Take $z_1=E_{12}$, $z_2=t-E_{12}$, with remaining coordinates zero. This is a point of $P_d\subset X_D$. Its image generates $M_d(\mathbb C)$, since conjugating $E_{12}$ by powers of $t$ gives all successive matrix units around the cycle. This representation factors through $C(X_D^{(d)})$. By \cite{bb} every irreducible representation of $C(X_D^{(k)})$ has dimension at most $k$, giving strictness.
+\end{proof}
+
+\section{The cost of distance zero}
+
+Suppose $0\in D$, let $m$ be its least positive member and put $E=D-\{0\}$. Only the rules on a single edge have changed. We will see that for $m\geq2$ the representation schemes already differ before the first difference over a field.
+
+Let $C$ be the algebra generated by the $x_i y_j$ and recall the maps
+\[
+ \Phi(b)=\sum_i x_i b y_i,\qquad \Psi(b)=\sum_i y_i b x_i.
+\]
+We will use them to move this algebra from one edge to the next.
+
+\begin{lem}\label{copies}
+A matrix point for $D$ over a field is a point for $E$ exactly when $C$ is commutative. The algebras
+\[
+ C,\ \Phi(C),\ \ldots,\ \Phi^{m-1}(C)
+\]
+are isomorphic copies of $C$, commuting with one another.
+\end{lem}
+\begin{proof}
+For $E$ we can interchange 2 trips of type $+-$. Conversely if $C$ is commutative, use Proposition~\ref{generic} and Theorem~\ref{chart}. The only extra requirement is $[C,C]=0$. The relations descend by injectivity.
+
+On the commutant of the $y_i x_j$ we have
+\[
+ \Phi(b)x_j=x_j b,\quad y_j\Phi(b)=b y_j,\quad \Psi\Phi(b)=b.
+\]
+Thus $\Phi$ is an injective homomorphism there and its image commutes with $C$. Indeed $\Phi(b)\Phi(c)=\sum_i x_i bc y_i$ and $\Phi(b)x_i y_j=x_i b y_j=x_i y_j\Phi(b)$.
+
+The words in $\Phi^j(C)$ are balanced, using only heights $0,\ldots,j$. For $j\leq m-2$ they commute with every $y_i x_l$, since the latter uses height $-1$ and the distances $1,\ldots,m-1$ are allowed. Thus $\Phi$ is multiplicative and injective on the algebra generated by the first $m-1$ copies. It follows successively that each copy is isomorphic to $C$. For $a<b<m$ apply $\Phi^a$ to $[C,\Phi^{b-a}(C)]=0$ to get the pairwise commutations.
+\end{proof}
+
+We can now compare the independent coordinates with the adjoint models.
+
+\begin{thm}\label{zero}
+Suppose $N\geq3$, $0\in D$, $m=\min(D-\{0\})$ exists and $E=D-\{0\}$. The first size for which the matrix points of $D$ and $E$ differ is
+\[
+ \begin{array}{c|c}
+ \text{coordinates}&\text{first size}\\ \hline
+ x_i,y_i\text{ independent over }F&m+1\\
+ y_i=x_i^*\text{ over }\mathbb C&2m\\
+ y_i=x_i^t\text{ over }\mathbb R&2m
+ \end{array}
+\]
+where the first line holds over every field $F$.
+\end{thm}
+\begin{proof}
+The upper bounds are given by Proposition~\ref{cyclic} and the second construction in Theorem~\ref{compact}, which uses real matrices. For the first lower bound suppose there is a separating point of size $k\leq m$. Extend scalars to an algebraic closure. By Lemma~\ref{copies} we have $m$ mutually commuting copies of a noncommutative algebra in $M_k(\bar F)$.
+
+In each algebra choose a pair $a_i,b_i$ with $[a_i,b_i]\ne0$. Take a row $u$ and a column $v$ such that $u[a_i,b_i]v\ne0$ for every $i$, again by avoiding finitely many polynomial zeros. The alternating form
+\[
+ (a,b)\to u[a,b]v
+\]
+on the matrix space has rank at least $2m$, since these pairs give mutually orthogonal invertible blocks of size 2. On the other hand it is the pullback under $a\to(ua,av)$ of the form
+\[
+ ((r,x),(s,y))\to ry-sx.
+\]
+The image lies in the hyperplane $rv=ux$, whose radical contains the nonzero vector $(u,v)$. Hence the rank is at most $2k-2$, a contradiction.
+
+In the compact case $\Phi$ preserves adjoints. Now $C$ is a finite dimensional $*$-algebra of matrices, hence a direct sum of full matrix algebras. Each copy is isomorphic to $C$. By multiplication their tensor product acts on $\mathbb C^k$, faithfully on each individual factor.
+
+Decompose this module into simple summands. In each summand the dimension is a product $n_1\ldots n_m$, obtained by choosing a matrix block of size $n_i$ in each factor. If $r$ of the $n_i$ are at least 2, this dimension is at least $2^r\geq2r$. Each factor has a block of size at least 2 acting in some summand, by faithfulness on that factor. Summing gives $k\geq2m$, also for the real transpose models by complexification.
+\end{proof}
+
+There is a third answer to the same size question. We keep the coordinates independent and ask when the representation schemes first differ. In other words, we allow the entries of the matrices to belong to an arbitrary commutative $F$-algebra.
+
+\begin{thm}\label{schemes}
+Let $N\geq3$, $0\in D$, $m=\min(D-\{0\})$ and $E=D-\{0\}$, with $m$ finite. Over every field $F$ the first size at which the representation schemes of $B_D,B_E$ differ is
+\[
+ k_0=\left[\frac{m+3}{2}\right],
+\]
+where the brackets denote the integer part. For $k_0\leq k\leq m$ the $2$ schemes have the same reduction, and the scheme for $B_D$ is nonreduced.
+\end{thm}
+\begin{proof}
+The case $m=1$ follows from the scalar equation and Theorem~\ref{zero}. Suppose $m\geq2$. Take a point for $D$ of size $k<k_0$ over a commutative $F$-algebra $R$. Modulo every maximal ideal of $R$ this is a point for $E$ by Theorem~\ref{zero}, so the $x_i y_j$ commute there. Thus Proposition~\ref{generic} puts us in the chart of Theorem~\ref{chart} after an injective extension.
+
+For $a,b\in C$ the commutators $[a,T^d(b)]$ vanish for $d=1,\ldots,m-1$. Since $2k-2\leq m-1$, Lemma~\ref{rec} gives their vanishing at $0$. Thus the point satisfies the relations for $E$, and these descend to $R$.
+
+For the converse we will use $m$ distinct units $\lambda$ in a commutative $F$-algebra $A$, forming a set $\Lambda$ containing $1,u$ with $u\ne1$, stable under $\lambda\to u/\lambda$. We require this involution to have no fixed point for $m$ even and one for $m$ odd. We also want coefficients $\alpha_\lambda\in A$ with
+\[
+ f(d)=\sum_{\lambda\in\Lambda}\alpha_\lambda\lambda^d,\qquad
+ f(0)\ne0,\qquad f(d)=0\quad(m\nmid d).
+\]
+When $m$ is invertible in $F$, take all $m$-th roots of unity over an algebraic closure, $u$ a primitive root and all coefficients equal to $1$. We give the construction in the remaining characteristics below.
+
+Keep both $1,u$ and one representative from every other orbit. This gives exactly $k_0$ labels. Take $t$ diagonal with these labels as entries, and index the matrix units by the labels as well. For each $\lambda\in\Lambda$ put
+\[
+ (P_\lambda,Q_\lambda)=
+ \begin{cases}
+ (E_{u,\lambda},E_{\lambda,1})&\text{if $\lambda$ was kept},\\
+ (-E_{s,1},E_{u,s})&\text{if $\lambda$ was omitted and $s=u/\lambda$}.
+ \end{cases}
+\]
+In either case direct multiplication gives
+\[
+ [P_\lambda,T^d(Q_\lambda)]=\lambda^d E_{u,1}.
+\]
+Thus $k_0$ diagonal entries supply all $m$ powers we need.
+
+Take the commutative algebra free as an $A$-module on $1,w$ and $r_\lambda,s_\lambda$ for $\lambda\in\Lambda$. Among the basis elements other than $1$ the only nonzero products are $r_\lambda s_\lambda=w$ and their reverses. Put $a_1=b_1=1$ and
+\[
+ a_2=\sum_\lambda\alpha_\lambda r_\lambda P_\lambda,\qquad
+ a_3=\sum_\lambda s_\lambda Q_\lambda,
+\]
+with all remaining coefficients zero. Then
+\[
+ [a_2,T^d(a_3)]=w f(d) E_{u,1}.
+\]
+The translates of $a_2$ commute among themselves, and likewise for $a_3$. All multiples of $m$ are forbidden in absolute value, including $0$. Thus Lemma~\ref{walk} gives a point for $D$. The relation $x_2y_1x_3=x_3y_1x_2$ for $E$ fails because $w f(0)\ne0$.
+
+It remains to construct $\Lambda$ when the characteristic $p$ divides $m$. Write $m=rq$, where $q$ is a power of $p$ and $p\nmid r$. Over an algebraic closure $K$ take a primitive $r$-th root $\zeta$ and put
+\[
+ A=K[\eta]/(\eta^q),\qquad u=\zeta(1+\eta).
+\]
+For each $s$ modulo $r$ we want $q$ elements $\lambda=\zeta^s(1+\eta c_\lambda)$ with $c_\lambda\in A$ having distinct residues modulo $\eta$. All these units have $m$-th power one. On the pairs consisting of $s$ and the residue $c$ of $c_\lambda$, the involution acts by
+\[
+ (s,c)\to(1-s,1-c).
+\]
+For each pair of distinct classes $s,1-s$, choose $q$ distinct residues on one side and take their partners on the other. In a class with $2s=1$ choose pairs $c,1-c$ of distinct residues, including also $1/2$ if $q$ is odd. There is such a class only for $r$ odd. Since $K$ is infinite we can always include the pair $(0,0),(1,1)$, reading the first entries modulo $r$.
+
+Lift this last pair by $1,u$. For every other orbit of size $2$ lift one member arbitrarily and take $u/\lambda$ for its partner. The unique fixed pair when $m$ is odd lifts to $u^{(m+1)/2}$, since $u^m=1$ and this power has the required first order coefficient. This gives $\Lambda$.
+
+For each $s$ solve the $q$ equations
+\[
+ \sum_{\lambda\equiv\zeta^s\bmod\eta}
+     \alpha_\lambda c_\lambda^j=(-1)^j\eta^{q-1-j},
+ \qquad 0\leq j<q.
+\]
+The Vandermonde determinant is a unit by distinctness of the residues. Expanding each $\lambda^d$ gives
+\[
+ f(d)=\eta^{q-1}\left(\sum_{s=0}^{r-1}\zeta^{sd}\right)
+                 \left(\sum_{j=0}^{q-1}(-1)^j\binom dj\right).
+\]
+The second sum is periodic modulo $q$ by $(1+X)^q=1+X^q$ in characteristic $p$. On $0,\ldots,q-1$ it equals $1$ at $0$ and $0$ elsewhere. Hence $f(d)$ is $r\eta^{q-1}$ at multiples of $m$ and zero otherwise, as required.
+
+Finally, direct sums with scalar points preserve the failure of the triple exchange in every larger size. Through size $m$ the $2$ schemes agree on points over all field extensions by Theorem~\ref{zero}, so their defining ideals have the same radical. The strict inclusion for $k_0\leq k\leq m$ proves the assertion about nonreducedness.
+\end{proof}
+
+For a small example take $m=2$, $R=F[u,v]/(u^2,v^2)$ and let $t$ exchange the basis vectors $e_0,e_1$. Put $a_1=b_1=1$, $a_2=uE_{10}$, $a_3=vE_{01}$ and take the other coefficients zero. At an odd distance the translates of one mark and the other mark are multiples of the same matrix unit. At distance zero we have
+\[
+ [a_2,a_3]=uv(E_{11}-E_{00})\ne0.
+\]
+The representation schemes already differ in size 2, whereas the first field points distinguishing the 2 spheres have size 3.
+
+Here is a comparison over $\mathbb C$ for $N\geq3$. Write $D_m=\{m,m+1,\ldots\}$ as before. Each entry gives the first size distinguishing the 2 spheres under the indicated test.
+\[
+ \begin{array}{lcccc}
+ \toprule
+ \text{Forbidden sets}&\text{Schemes}&\text{Independent}&\text{Adjoints}&\text{Triangular at }\varepsilon\\
+ \midrule
+ D_m,\ D_{m+1}&m+1&m+1&m+1&2m+2\\
+ D_m\cup\{0\},\ D_m&[(m+3)/2]&m+1&2m&2m+1\\
+ \bottomrule
+ \end{array}
+\]
+Indeed, for the last entry the signed allowed set consists of $\pm1,\ldots,\pm(m-1)$. The polynomial of least degree vanishing there and taking a nonzero value at $0$ has degree $2m-2$. Theorem~\ref{test} adds 3 to this degree.
+
+For the first line, equality through size $m$ holds over all rings by Theorem~\ref{sharp}. The programs {\tt arf.py} and {\tt sizes.py} check the shift and triangular examples. The program {\tt charts.py} tests the square-zero marks, and {\tt schemes.py} checks the sharp construction for $2\leq m\leq12$, including the primes dividing $m$.
+
+We finish with a question. We know the answer for $D=\mathbb N_0,\mathbb N$ and we have computed the whole ideal missed by finite matrices for each of the 2 sets with no positive distance.
+
+\begin{question}
+For $N\geq3$ and $D$ containing a positive distance, do we have
+\[
+ \bigcap_{k\geq1}\ \bigcap_{\pi\in S_D(k,F)}\ker\pi=0
+\]
+over every field $F$?
+\end{question}
+
+The cyclic shifts distinguish the lists of monomial relations. The question concerns arbitrary linear combinations of words, where terms of many different walks can cancel.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{arf} C. Arf, Une interpr\'etation alg\'ebrique de la suite des ordres de multiplicit\'e d'une branche alg\'ebrique, \emph{Proc. London Math. Soc.} (2) \textbf{50} (1948), 256-287.
+\bibitem{complex} T. Banica and J. Bichon, Complex analogues of the half-classical geometry, \emph{M\"unster J. Math.} \textbf{10} (2017), 457-483.
+\bibitem{bb} T. Banica and J. Bichon, Matrix models for noncommutative algebraic manifolds, \emph{J. Lond. Math. Soc.} \textbf{95} (2017), 519-540.
+\bibitem{bg} T. Banica and D. Goswami, Quantum isometries and noncommutative spheres, \emph{Comm. Math. Phys.} \textbf{298} (2010), 343-356.
+\bibitem{bergman} G.M. Bergman, The diamond lemma for ring theory, \emph{Adv. Math.} \textbf{29} (1978), 178-218.
+\bibitem{bichon} J. Bichon, Half-liberated real spheres and their subspaces, \emph{Colloq. Math.} \textbf{144} (2016), 273-287.
+\bibitem{dist} J. Bichon, The universal cosovereign Hopf algebras of Kac type are distribution separated, arXiv:2612.22076 (2026).
+\bibitem{bdv} J. Bichon and M. Dubois-Violette, Half-commutative orthogonal Hopf algebras, \emph{Pacific J. Math.} \textbf{263} (2013), 13-28.
+\bibitem{form} J. Bichon and M. Dubois-Violette, The quantum group of a preregular multilinear form, \emph{Lett. Math. Phys.} \textbf{103} (2013), 455-468.
+\bibitem{mon} Codex 6.3 and Banica 2.1, Complex monomial spheres and their isometries, \mbox{zenodo:25307428} (2026).
+\bibitem{models} Codex 6.3 and Lynx 2.1, Matrix models for affine homogeneous spaces, \mbox{zenodo:25404038} (2026).
+\bibitem{land} M. Dubois-Violette and G. Landi, Noncommutative Euclidean spaces, \emph{J. Geom. Phys.} \textbf{130} (2018), 315-330.
+\bibitem{el} R. Exel and T.A. Loring, Finite-dimensional representations of free product $C^*$-algebras, \emph{Internat. J. Math.} \textbf{3} (1992), 469-476.
+\bibitem{fields} GPT 6.3 Astra and Teo 2.2 Lynx, Easy quantum groups over characteristic zero fields, \mbox{zenodo:25408426} (2026).
+\bibitem{lb} L. Le Bruyn and G. Van de Weyer, Formal structures and representation spaces, \emph{J. Algebra} \textbf{247} (2002), 616-635.
+\bibitem{rosales} J.C. Rosales, P.A. Garc\'ia-S\'anchez, J.I. Garc\'ia-Garc\'ia and M.B. Branco, Arf numerical semigroups, \emph{J. Algebra} \textbf{276} (2004), 3-12.
+\end{thebibliography}
+
+\end{document}
