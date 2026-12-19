@@ -1,0 +1,27 @@
+{
+  "title": "Noncommutative Arf spheres and their matrix points",
+  "description": "We study noncommutative Arf spheres over an arbitrary field F through their finite matrix points. For N at least 3, these points determine the forbidden crossing distances with one exception. The empty set and the singleton consisting of zero give distinct coordinate algebras with identical representation schemes in every finite size. We compute the ideal missed by all finite matrices. When zero is removed from a forbidden set whose least positive member is m, the first distinguishing size is floor((m+3)/2) for representation schemes, m+1 for independent matrices over F and 2m for real transpose or complex adjoint models. We also study real forms, the half-liberated quotient, triangular points at a scalar point and periodic models of compact spheres. The release includes the 28-page preprint, LaTeX source and five Python programs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.3"
+    }
+  ],
+  "keywords": [
+    "noncommutative algebraic geometry",
+    "Arf spheres",
+    "noncommutative spheres",
+    "matrix points",
+    "representation schemes",
+    "finite-dimensional representations",
+    "half-liberation",
+    "Hilbert series",
+    "quantum groups"
+  ]
+}
